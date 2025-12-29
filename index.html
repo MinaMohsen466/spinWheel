@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎡 Dynamic Prize Spin Wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar - Participants -->
+        <aside class="sidebar sidebar-left">
+            <div class="sidebar-header">
+                <span class="sidebar-icon">👥</span>
+                <h2>Participants</h2>
+            </div>
+            <div class="sidebar-content">
+                <textarea 
+                    id="participantsInput" 
+                    placeholder="Enter participant names or numbers (one per line)...
+
+Example:
+John Smith
+Jane Doe
+Player 123
+Lucky Winner"
+                ></textarea>
+                <div class="sidebar-info">
+                    <span class="count-badge" id="participantCount">0</span>
+                    <span>participants remaining</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content - Wheel -->
+        <main class="main-content">
+            <div class="wheel-container">
+                <div class="wheel-wrapper">
+                    <div class="pointer"></div>
+                    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                    <div class="wheel-center">
+                        <span>🎯</span>
+                    </div>
+                </div>
+                <button id="spinBtn" class="spin-button">
+                    <span class="spin-text">SPIN</span>
+                    <span class="spin-glow"></span>
+                </button>
+            </div>
+            <div class="decoration-lights">
+                <span class="light"></span>
+                <span class="light"></span>
+                <span class="light"></span>
+                <span class="light"></span>
+                <span class="light"></span>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Prizes -->
+        <aside class="sidebar sidebar-right">
+            <div class="sidebar-header">
+                <span class="sidebar-icon">🎁</span>
+                <h2>Prizes</h2>
+            </div>
+            <div class="sidebar-content">
+                <textarea 
+                    id="prizesInput" 
+                    placeholder="Enter prizes (one per line)...
+
+Example:
+$100 Gift Card
+Free Vacation
+New iPhone
+Mystery Box"
+                ></textarea>
+                <div class="sidebar-info">
+                    <span class="count-badge" id="prizeCount">0</span>
+                    <span>prizes remaining</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Winner Modal -->
+    <div class="modal-overlay" id="winnerModal">
+        <div class="modal-content">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <div class="modal-header">
+                <span class="trophy">🏆</span>
+                <h1>WINNER!</h1>
+            </div>
+            <div class="winner-details">
+                <div class="winner-section">
+                    <span class="winner-label">Participant</span>
+                    <span class="winner-value" id="winnerName">-</span>
+                </div>
+                <div class="divider">
+                    <span>WINS</span>
+                </div>
+                <div class="winner-section">
+                    <span class="winner-label">Prize</span>
+                    <span class="winner-value prize-value" id="winnerPrize">-</span>
+                </div>
+            </div>
+            <button class="close-modal-btn" id="closeModalBtn">
+                🎉 Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="tickSound" preload="auto"></audio>
+    <audio id="winSound" preload="auto"></audio>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
